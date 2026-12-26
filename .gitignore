@@ -1,0 +1,48 @@
+
+# ==========================================
+# DELPHI XE7 - GITIGNORE
+# ==========================================
+
+# Pastas de compilacao
+Win32/
+Win64/
+
+# Arquivos compilados
+*.exe
+*.dll
+*.bpl
+*.bpi
+*.dcp
+*.dcu
+*.map
+*.tds
+*.drc
+*.dres
+*.rsm
+*.lib
+*.obj
+
+# Arquivos temporarios do Delphi
+*.local
+*.identcache
+*.projdata
+*.stat
+*.dsk
+*.dsv
+*.cfg
+
+# Historico e recuperacao
+__history/
+__recovery/
+*.~*
+
+# Arquivos temporarios do Windows
+Thumbs.db
+Desktop.ini
+
+# Backup
+*.bak
+*.tmp
+
+# Configuracoes locais
+*.tvsconfig

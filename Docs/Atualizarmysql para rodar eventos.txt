@@ -1,0 +1,32 @@
+SET GLOBAL event_scheduler = ON;
+
+my.cnf
+event_scheduler=ON
+
+SHOW VARIABLES LIKE 'event_scheduler';
+
+ver eventos
+SELECT EVENT_NAME, LAST_EXECUTED, INTERVAL_VALUE, INTERVAL_FIELD, STATUS
+FROM information_schema.EVENTS
+WHERE EVENT_SCHEMA = 'seu_banco';
+
+SELECT * FROM information_schema.EVENTS
+WHERE EVENT_SCHEMA = 'nomedobanco';
+
+SHOW EVENTS;
+
+// Criar o evento
+CREATE EVENT gerar_parcelas_todo_dia
+ON SCHEDULE EVERY 1 DAY
+STARTS CURRENT_TIMESTAMP
+DO
+  CALL gerar_parcelas_recorrentes();
+
+
+// Definir horario fixo
+CREATE EVENT gerar_parcelas_todo_dia
+ON SCHEDULE
+    EVERY 1 DAY
+    STARTS TIMESTAMP(CURRENT_DATE, '08:00:00')
+DO
+    CALL gerar_parcelas_recorrentes();
